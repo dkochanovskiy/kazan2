@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта по истории медиаискусства Казани</title>
+    <style>
+        /* Обнуляем и центрируем */
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            width: 100%;
+            text-align: center;
+            padding: 20px 0;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        #map {
+            width: 95vw;
+            height: calc(80vh - 40px);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            width: 1330px;
+            height: 63vh;
+            max-width: 1190px;
+            max-height: 90vh;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            position: relative;
+        }
+
+        .modal-text {
+            width: 33.33%;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin: 0 0 35px 0;
+            font-family: 'Book Antiqua', Georgia, serif;
+        }
+
+        .modal-description {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.6;
+            text-align: justify;
+            text-justify: inter-word; /* Дополнительное свойство для лучшего качества */
+        }
+
+        /* Стили для красных строк во всех абзацах */
+        .modal-description p {
+            margin: 0 0 1em 0; /* Отступ между абзацами */
+        }
+
+        .modal-description p:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-slider {
+            width: 66.66%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .slider-header {
+            background-color: #000;
+            text-align: center;
+        }
+
+        .slider-header h4 {
+            margin-top: 32px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 80vh; /* или 60%, смотри под дизайн */
+        }
+
+        .slider-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .slider-item {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #000;
+            padding-bottom: 25px;
+            box-sizing: border-box;
+        }
+
+        .slider-item img,
+        .slider-item video {
+            width: 95%;
+            height: auto;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 27px;
+            background-color: #000;
+        }
+
+        .slider-btn {
+            background: #000;
+            color: #fff;
+            border: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .slider-btn i {
+            font-style: normal;
+            line-height: 1;
+        }
+
+        .slider-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            background: #ccc;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .slider-dot.active {
+            background: #fff;
+        }
+
+        .prev-btn {
+            margin-left: 20px;
+        }
+
+        .next-btn {
+            margin-right: 20px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            color: #555;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 10;
+            opacity: 0.8;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 20px;
+                padding: 0 10px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            #map {
+                width: 100vw;
+                height: calc(85vh - 40px);
+                border-radius: 8px;
+            }
+            
+            .modal-content {
+                flex-direction: column;
+                width: 95vw;
+                height: 90vh;
+            }
+            
+            .modal-text {
+                width: 100%;
+                height: 40%;
+            }
+            
+            .modal-slider {
+                width: 100%;
+                height: 60%;
+            }
+            
+            .modal-description p {
+                text-indent: 1em; /* Меньший отступ на мобильных */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>ЛОКАЛЬНАЯ ИСТОРИЯ МЕДИАИСКУССТВА КАЗАНИ</h1>
+    </div>
+    
+    <div class="container">
+        <div id="map"></div>
+    </div>
+
+    <div class="modal" id="popup">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePopup()">&times;</button>
+            <div class="modal-text">
+                <h3 class="modal-title" id="popup-title"></h3>
+                <div class="modal-description" id="popup-description"></div>
+            </div>
+            <div class="modal-slider">
+                <!-- Новый блок с надписью "Локация" -->
+                <div class="slider-header">
+                    <h4 id="slider-title">Локация</h4>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-track" id="slider-track"></div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn prev-btn"><i>‹</i></button>
+                    <div class="slider-dots" id="slider-dots"></div>
+                    <button class="slider-btn next-btn"><i>›</i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОДКЛЮЧАЕМ API ТОЛЬКО ОДИН РАЗ -->
+    <script src="https://api-maps.yandex.ru/v3/?apikey=1eba9398-b16c-4152-919f-fb87c2e8fd2a&lang=ru_RU"></script>
+
+    <script>
+        async function loadJSON(url) {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(`Не удалось загрузить: ${url}`);
+            return await response.json();
+        }
+
+        async function loadText(url) {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(`Не удалось загрузить: ${url}`);
+            return await response.text();
+        }
+
+        // Функция для обработки текста с красными строками во всех абзацах
+        function formatTextWithRedLines(text) {
+            // Разделяем текст на абзацы по двойным переносам строк
+            const paragraphs = text.split(/\n\s*\n/);
+            
+            // Создаем HTML с параграфами и красными строками
+            let html = '';
+            
+            paragraphs.forEach(paragraph => {
+                paragraph = paragraph.trim();
+                if (paragraph) {
+                    // Заменяем одиночные переносы строк на <br>
+                    paragraph = paragraph.replace(/\n/g, '<br>');
+                    // Оборачиваем каждый абзац в тег <p> с красной строкой
+                    html += `<p>${paragraph}</p>`;
+                }
+            });
+            
+            return html;
+        }
+
+        async function initMap() {
+            // Ждём готовность ymaps3
+            await ymaps3.ready;
+
+            const { YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapMarker } = ymaps3;
+
+            const map = new YMap(document.getElementById('map'), {
+                location: {
+                    center: [49.116430, 55.798800],
+                    zoom: 14
+                }
+            });
+
+            map.addChild(new YMapDefaultSchemeLayer({ theme: 'dark' }));
+            map.addChild(new YMapDefaultFeaturesLayer());
+
+            try {
+                const points = await loadJSON('points.json');
+
+                function initSlider(track, dotsContainer) {
+                    const dots = dotsContainer.children;
+                    const prevBtn = document.querySelector('.prev-btn');
+                    const nextBtn = document.querySelector('.next-btn');
+                    let current = 0;
+
+                    function goToSlide(index) {
+                        current = index;
+                        track.style.transform = `translateX(-${current * 100}%)`;
+                        Array.from(dots).forEach((dot, i) => {
+                            dot.classList.toggle('active', i === current);
+                        });
+                    }
+
+                    prevBtn.onclick = () => goToSlide((current - 1 + dots.length) % dots.length);
+                    nextBtn.onclick = () => goToSlide((current + 1) % dots.length);
+
+                    Array.from(dots).forEach(dot => {
+                        dot.onclick = () => goToSlide(parseInt(dot.dataset.index));
+                    });
+                }
+
+                window.closePopup = function () {
+                    document.getElementById('popup').style.display = 'none';
+                };
+
+                document.getElementById('popup').addEventListener('click', function (e) {
+                    if (e.target === this) closePopup();
+                });
+
+                async function openPopup(point) {
+                    document.getElementById('popup-title').textContent = point.title;
+
+                    // === Устанавливаем заголовок слайдера из JSON ===
+                    const sliderTitleElement = document.getElementById('slider-title');
+                    sliderTitleElement.textContent = point.sliderTitle || 'Локация на карте Казани';
+
+                    const descEl = document.getElementById('popup-description');
+                    if (point.descriptionFile) {
+                        descEl.innerHTML = '<p>Загрузка...</p>';
+                        try {
+                            const text = await loadText(point.descriptionFile);
+                            // Применяем форматирование с красными строками
+                            descEl.innerHTML = formatTextWithRedLines(text);
+                        } catch (err) {
+                            console.error('Ошибка загрузки описания:', err);
+                            descEl.innerHTML = '<p>Не удалось загрузить описание.</p>';
+                        }
+                    } else if (point.description) {
+                        // Если описание прямо в JSON
+                        descEl.innerHTML = formatTextWithRedLines(point.description);
+                    } else {
+                        descEl.innerHTML = '<p>Описание отсутствует.</p>';
+                    }
+
+                    const track = document.getElementById('slider-track');
+                    const dotsContainer = document.getElementById('slider-dots');
+                    track.innerHTML = '';
+                    dotsContainer.innerHTML = '';
+
+                    point.media.forEach((item, index) => {
+                        const itemEl = document.createElement('div');
+                        itemEl.className = 'slider-item';
+
+                        if (item.type === 'image') {
+                            const img = document.createElement('img');
+                            img.src = item.url;
+                            img.alt = point.title;
+                            img.loading = 'lazy';
+                            itemEl.appendChild(img);
+                        } else if (item.type === 'video') {
+                            const video = document.createElement('video');
+                            video.controls = true;
+                            video.src = item.url;
+                            video.preload = 'metadata';
+                            itemEl.appendChild(video);
+                        }
+
+                        track.appendChild(itemEl);
+
+                        const dot = document.createElement('div');
+                        dot.className = index === 0 ? 'slider-dot active' : 'slider-dot';
+                        dot.dataset.index = index;
+                        dotsContainer.appendChild(dot);
+                    });
+
+                    document.getElementById('popup').style.display = 'flex';
+                    initSlider(track, dotsContainer);
+                }
+
+                points.forEach(point => {
+                    const markerElement = document.createElement('div');
+                    markerElement.style.cssText = `
+                        width: 40px;
+                        height: 40px;
+                        background-image: url('${point.markerIcon}');
+                        background-size: cover;
+                        background-position: center;
+                        border: 2px solid white;
+                        border-radius: 50%;
+                        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+                        transform: translate(-50%, -50%);
+                        cursor: pointer;
+                        transition: transform 0.2s;
+                    `;
+                    markerElement.title = point.title;
+
+                    // Эффект при наведении
+                    markerElement.addEventListener('mouseenter', () => {
+                        markerElement.style.transform = 'translate(-50%, -50%) scale(1.1)';
+                    });
+                    markerElement.addEventListener('mouseleave', () => {
+                        markerElement.style.transform = 'translate(-50%, -50%) scale(1)';
+                    });
+
+                    const marker = new YMapMarker(
+                        { coordinates: point.coordinates },
+                        markerElement
+                    );
+
+                    markerElement.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        openPopup(point);
+                    });
+
+                    map.addChild(marker);
+                });
+            } catch (error) {
+                console.error('Ошибка загрузки данных:', error);
+                alert('Не удалось загрузить данные о метках.');
+            }
+        }
+
+        // Инициализируем карту после загрузки страницы
+        document.addEventListener('DOMContentLoaded', initMap);
+    </script>
+</body>
+</html>

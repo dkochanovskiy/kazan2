@@ -1,0 +1,232 @@
+[
+  {
+    "id": 1,
+    "coordinates": [49.108337, 55.812708],
+    "title": "Центр семьи Казан",
+    "descriptionFile": "descriptions/1_zags.txt",
+    "markerIcon": "img/point/zags.jpg",
+    "sliderTitle": "Современная локация",
+    "media": [
+      {
+        "type": "image",
+        "url": "img/content/zags/1_zags.png"
+      },
+      {
+        "type": "image",
+        "url": "img/content/zags/2_zags.jpg"
+      },
+      {
+        "type": "video",
+        "url": "video/1_zags.mp4",
+        "volume": "1"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "coordinates": [49.098306, 55.812958],
+    "title": "Музей и зал светомузыки в Казанском молодежном центре (1976-1992 гг.)",
+    "descriptionFile": "descriptions/2_svet.txt",
+    "markerIcon": "img/point/svet.jpg",
+    "sliderTitle": "Историческая локация",
+    "media": [
+      {
+        "type": "image",
+        "url": "img/content/svet/1_svet.png"
+      },
+      {
+        "type": "image",
+        "url": "img/content/svet/2_svet.png"
+      },
+      {
+        "type": "video",
+        "url": "video/2_svet.mp4",
+        "volume": "1"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "coordinates": [49.100515, 55.798988],
+    "title": "Казанский Государственный Цирк",
+    "descriptionFile": "descriptions/3_cirk.txt",
+    "markerIcon": "img/point/cirk.png",
+    "sliderTitle": "Историческая локация",
+    "media": [
+      {
+        "type": "image",
+        "url": "img/content/cirk/1_cirk.png"
+      },
+      {
+        "type": "image",
+        "url": "img/content/cirk/2_cirk.png"
+      },
+      {
+        "type": "video",
+        "url": "video/3_cirk.mp4",
+        "volume": "1"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "coordinates": [49.108341, 55.796509],
+    "title": "Спасская башня",
+    "descriptionFile": "descriptions/4_spas.txt",
+    "markerIcon": "img/point/spas.jpg",
+    "sliderTitle": "Историческая локация",
+    "media": [
+      {
+        "type": "image",
+        "url": "img/content/spas/1_spas.png"
+      },
+      {
+        "type": "image",
+        "url": "img/content/spas/2_spas.png"
+      },
+      {
+        "type": "video",
+        "url": "video/4_spas.mp4",
+        "volume": "0.8"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "coordinates": [49.108879, 55.793822],
+    "title": "Подземная галерея Баумана. Инсталляция «REFRACTIONS» международного коллектива медиахудожников Media.tribe 2025г.",
+    "descriptionFile": "descriptions/5_baum.txt",
+    "markerIcon": "img/point/baum.jpg",
+    "sliderTitle": "Современная локация",
+    "media": [
+      {
+        "type": "image",
+        "url": "img/content/baum/1_baum.png"
+      },
+      {
+        "type": "image",
+        "url": "img/content/baum/2_baum.png"
+      },
+      {
+        "type": "video",
+        "url": "video/5_baum.mp4",
+        "volume": "0.6"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "coordinates": [49.108487, 55.794514],
+    "title": "Городской магистрат. Инсталляция «Newton» международной мультимедиа продакшн-студии Sila Sveta 2023г.",
+    "descriptionFile": "descriptions/6_mag.txt",
+    "markerIcon": "img/point/mag.jpg",
+    "sliderTitle": "Современная локация",
+    "media": [
+      {
+        "type": "image",
+        "url": "img/content/mag/1_mag.png"
+      },
+      {
+        "type": "image",
+        "url": "img/content/mag/2_mag.png"
+      },
+      {
+        "type": "video",
+        "url": "video/6_mag.mp4",
+        "volume": "1"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "coordinates": [49.121813, 55.787280],
+    "title": "Гостиница Татарстан",
+    "descriptionFile": "descriptions/7_gost.txt",
+    "markerIcon": "img/point/gost.jpg",
+    "sliderTitle": "Историческая локация",
+    "media": [
+      {
+        "type": "image",
+        "url": "img/content/gost/1_gost.png"
+      },
+      {
+        "type": "image",
+        "url": "img/content/gost/2_gost.jpg"
+      },
+      {
+        "type": "video",
+        "url": "video/7_gost.mp4",
+        "volume": "0.7"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "coordinates": [49.127390, 55.797074],
+    "title": "Казанская государственная консерватория им. Н.Г. Жиганова",
+    "descriptionFile": "descriptions/8_kons.txt",
+    "markerIcon": "img/point/kons.jpg",
+    "sliderTitle": "Историческая локация",
+    "media": [
+      {
+        "type": "image",
+        "url": "img/content/kons/1_kons.png"
+      },
+      {
+        "type": "image",
+        "url": "img/content/kons/2_kons.png"
+      },
+      {
+        "type": "video",
+        "url": "video/8_kons.mp4",
+        "volume": "1"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "coordinates": [49.124130, 55.796611],
+    "title": "КНИТУ имени А.Н. Туполева, корпус № 5",
+    "descriptionFile": "descriptions/9_kai.txt",
+    "markerIcon": "img/point/kai.png",
+    "sliderTitle": "Историческая локация",
+    "media": [
+      {
+        "type": "image",
+        "url": "img/content/kai/1_kai.png"
+      },
+      {
+        "type": "image",
+        "url": "img/content/kai/2_kai.png"
+      },
+      {
+        "type": "video",
+        "url": "video/9_kai.mp4",
+        "volume": "1"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "coordinates": [49.146032, 55.804351],
+    "title": "Урам парк. Инсталляция «Березка» международной студии SETUP 2025г.",
+    "descriptionFile": "descriptions/10_uram.txt",
+    "markerIcon": "img/point/uram.jpg",
+    "sliderTitle": "Современная локация",
+    "media": [
+      {
+        "type": "image",
+        "url": "img/content/uram/1_uram.png"
+      },
+      {
+        "type": "image",
+        "url": "img/content/uram/2_uram.jpg"
+      },
+      {
+        "type": "video",
+        "url": "video/10_uram.mp4",
+        "volume": "0.8"
+      }
+    ]
+  }
+]
